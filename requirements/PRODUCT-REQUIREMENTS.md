@@ -256,6 +256,12 @@ The website SHOULD become part of the commercial system, supporting source/attri
 
 Attribution SHOULD support multiple touches. The final interaction MUST NOT automatically be treated as causal.
 
+Tracking consent (DF-MERCATUS-DOM-2026-0006; REQ-EVAL-25):
+- Non-essential website tracking MUST require prior opt-in consent wherever ePrivacy, PECR or an equivalent rule applies, recorded with the consent wording version and time. Where the visitor's jurisdiction is unknown, non-essential tracking is off.
+- Identity stitching (linking a website visitor to a known contact) MUST require a recorded basis and MUST be reversible.
+- Anonymous analytics MUST be aggregated by default.
+- Attribution outputs MUST be labelled as models, not facts (`SCN-25`).
+
 ## 22. Privacy, security, and audit
 
 ID: `PRD-22`

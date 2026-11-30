@@ -90,3 +90,19 @@ test("every policy restriction must be defined in DSM-07A", () => {
   failsWith(extra, /'Paused' is not defined in DSM-07A/);
   assert.ok(checkCompliancePolicy(policy, "## 7a. CommunicationEligibility\n\nDoNotContact\n\n## 8. Lead").some((v) => /'Unsubscribed' is not defined/.test(v)));
 });
+
+test("fail-safe agent setting, tracking consent and stop thresholds (DF-MERCATUS-DOM-2026-0006)", () => {
+  failsWith(withPath(policy, ["agentRestrictionSetting", "agentsMaySet"], ["Unsubscribed", "DoNotContact"]), /only recipient-originated/);
+  failsWith(withPath(policy, ["agentRestrictionSetting", "agentsMayLift"], true), /never lift/);
+  failsWith(withPath(policy, ["agentRestrictionSetting", "obligation"], "None"), /ReviewRestriction/);
+  failsWith(withPath(policy, ["trackingConsent", "nonEssentialTracking"], "opt-out"), /prior opt-in/);
+  failsWith(withPath(policy, ["trackingConsent", "identityStitchingReversible"], false), /reversible/);
+  failsWith(withPath(policy, ["deliverabilityThresholds", "spamComplaint", "campaignPauseCount"], 3), /single spam complaint/);
+  failsWith(withPath(policy, ["deliverabilityThresholds", "spamComplaint", "senderPauseRatePercent"], 0.3), /0\.1%/);
+  failsWith(withPath(policy, ["deliverabilityThresholds", "hardBounce", "campaignPauseRatePercent"], 3), /2% or more/);
+  failsWith(withPath(policy, ["deliverabilityThresholds", "hardBounce", "senderPauseRatePercent"], 10), /5% or more/);
+  failsWith(withPath(policy, ["deliverabilityThresholds", "hardBounce", "senderPauseRatePercent"], 0), /5% or more/);
+  failsWith(withPath(policy, ["deliverabilityThresholds", "resume"], "automatic"), /human transition/);
+  const stricter = withPath(policy, ["deliverabilityThresholds", "hardBounce", "campaignPauseRatePercent"], 1);
+  assert.deepEqual(checkCompliancePolicy(stricter, dsm), []);
+});

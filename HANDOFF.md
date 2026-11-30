@@ -34,7 +34,7 @@ Commit and push, then `./praxis work checkpoint --id ID --occurred-at NOW
 
 ## Next action
 
-Owner decisions WI-0044 and WI-0060; then the specification fixes WI-0015,
+Owner decision WI-0044; then the specification fixes WI-0015,
 WI-0022, WI-0025, WI-0029. Personal-data and outbound-compliance
 implementation is WI-0055 to WI-0059.
 
@@ -174,3 +174,16 @@ implementation is WI-0055 to WI-0059.
   commercial repository and RPO; WI-0057 persistence contract and load test;
   WI-0058 F# outbound compliance gate and tests; WI-0059 SPF/DKIM/DMARC,
   thresholds and legal review; WI-0060 owner decision on REQ-EVAL-23 and -25.
+
+## WI-0060: fail-safe agent restrictions, tracking consent, stop thresholds (2026-11-30)
+
+- The owner answered "1 yes" (adopt REQ-EVAL-23 and REQ-EVAL-25) and
+  delegated the bounce and complaint numbers to research. Recorded as
+  DF-MERCATUS-DOM-2026-0006.
+- `DSM-07A` and `DSM-20` (agents set recipient restrictions fail-safe with a
+  `ReviewRestriction` obligation), `PRD-21` (tracking consent) and `INT-17`
+  (thresholds: one complaint pauses a campaign; 0.1% or a 2nd complaint in
+  30 days pauses all sending; 2% hard bounces pauses a campaign; 5% or 5 in
+  7 days pauses all sending) are amended. Rules DR-ELIG-05, DR-TRK-01 and
+  DR-COMP-04; CHK-COMP-01 covers them; coverage baseline 100 listed, 94
+  linked. Implementation stays in WI-0058 and WI-0059.

@@ -191,6 +191,11 @@ Invariants:
 Capabilities:
 CanSetRestriction, CanLiftRestriction, CanGrantPermission. Agents MUST NOT hold CanLiftRestriction. Lifting a recipient-originated restriction additionally requires the recorded consent evidence; holding CanLiftRestriction is not enough.
 
+Fail-safe setting by agents (DF-MERCATUS-DOM-2026-0006; REQ-EVAL-23):
+- Agents and the inbox processor MAY hold CanSetRestriction, limited to recipient-originated restrictions detected in inbound content. They hold no other restriction capability.
+- When inbound content may be an opt-out or an objection, they MUST set the restriction at once (fail-safe, scoped per the default unsubscribe scope) and MUST open a `ReviewRestriction` obligation (`DSM-20`) citing the source message.
+- A human may reverse a *misclassification* only as an operator correction that records the source message as evidence that it was not an opt-out or objection. That correction is distinct from lifting a genuine recipient-originated restriction, which still needs recorded affirmative consent.
+
 ## 8. Lead
 
 ID: `DSM-08`
@@ -358,6 +363,8 @@ ID: `DSM-20`
 
 States:
 Open, Satisfied, Waived, Expired, Superseded.
+
+A `ReviewRestriction` obligation is opened when an agent or the inbox processor sets a recipient-originated restriction fail-safe (`DSM-07A`). It is satisfied by a human confirming the restriction or recording a misclassification correction, and it never lifts the restriction by expiring.
 
 Waiver requires actor capability (CanWaive) and rationale. Blocking obligations prevent specified transitions. A Satisfied obligation reopens when its satisfying evidence is invalidated or superseded.
 

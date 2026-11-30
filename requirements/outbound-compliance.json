@@ -1,66 +1,240 @@
 {
   "schema": "mercatus.outbound-compliance/v1",
   "status": "accepted",
-  "decisions": ["DF-MERCATUS-DOM-2026-0003", "DF-MERCATUS-DOM-2026-0004", "DF-MERCATUS-DOM-2026-0005"],
+  "decisions": [
+    "DF-MERCATUS-DOM-2026-0003",
+    "DF-MERCATUS-DOM-2026-0004",
+    "DF-MERCATUS-DOM-2026-0005",
+    "DF-MERCATUS-DOM-2026-0006"
+  ],
   "ownerDecision": "OWNER-2026-11-30-03",
-  "requirements": ["PRD-27.1", "PRD-27.2", "DSM-07A", "INT-11", "INT-15.1", "INT-17", "INT-22"],
+  "requirements": [
+    "PRD-27.1",
+    "PRD-27.2",
+    "DSM-07A",
+    "INT-11",
+    "INT-15.1",
+    "INT-17",
+    "INT-22",
+    "PRD-21",
+    "DSM-20"
+  ],
   "caveat": "Not legal advice. Legal review is required before any real send.",
   "restrictions": [
-    { "name": "Unsubscribed", "scope": "contact", "origin": "recipient", "liftRequires": "RecordedAffirmativeConsent" },
-    { "name": "ObjectedToProcessing", "scope": "contact", "origin": "recipient", "liftRequires": "RecordedAffirmativeConsent" },
-    { "name": "DoNotContact", "scope": "contact", "origin": "operator", "liftRequires": "AuthorizedOperatorTransition" },
-    { "name": "InvalidAddress", "scope": "contact", "origin": "operator", "liftRequires": "AuthorizedOperatorTransition" },
-    { "name": "DoNotEngage", "scope": "organization", "origin": "operator", "liftRequires": "AuthorizedOperatorTransition" }
+    {
+      "name": "Unsubscribed",
+      "scope": "contact",
+      "origin": "recipient",
+      "liftRequires": "RecordedAffirmativeConsent"
+    },
+    {
+      "name": "ObjectedToProcessing",
+      "scope": "contact",
+      "origin": "recipient",
+      "liftRequires": "RecordedAffirmativeConsent"
+    },
+    {
+      "name": "DoNotContact",
+      "scope": "contact",
+      "origin": "operator",
+      "liftRequires": "AuthorizedOperatorTransition"
+    },
+    {
+      "name": "InvalidAddress",
+      "scope": "contact",
+      "origin": "operator",
+      "liftRequires": "AuthorizedOperatorTransition"
+    },
+    {
+      "name": "DoNotEngage",
+      "scope": "organization",
+      "origin": "operator",
+      "liftRequires": "AuthorizedOperatorTransition"
+    }
   ],
-  "unsubscribeDefaultScope": { "offerings": "all", "channels": "all", "narrowerOnlyByRecipientChoice": true },
+  "unsubscribeDefaultScope": {
+    "offerings": "all",
+    "channels": "all",
+    "narrowerOnlyByRecipientChoice": true
+  },
   "permissionProvenance": {
-    "fields": ["basis", "purpose", "channel", "jurisdiction", "evidence", "expiry", "recordedBy"],
+    "fields": [
+      "basis",
+      "purpose",
+      "channel",
+      "jurisdiction",
+      "evidence",
+      "expiry",
+      "recordedBy"
+    ],
     "bases": [
-      { "name": "Consent", "authorizesCommercial": true },
-      { "name": "ImpliedConsent", "authorizesCommercial": true },
-      { "name": "LegitimateInterest", "authorizesCommercial": true },
-      { "name": "ExistingCustomer", "authorizesCommercial": true },
-      { "name": "Referral", "authorizesCommercial": true },
-      { "name": "Unknown", "authorizesCommercial": false }
+      {
+        "name": "Consent",
+        "authorizesCommercial": true
+      },
+      {
+        "name": "ImpliedConsent",
+        "authorizesCommercial": true
+      },
+      {
+        "name": "LegitimateInterest",
+        "authorizesCommercial": true
+      },
+      {
+        "name": "ExistingCustomer",
+        "authorizesCommercial": true
+      },
+      {
+        "name": "Referral",
+        "authorizesCommercial": true
+      },
+      {
+        "name": "Unknown",
+        "authorizesCommercial": false
+      }
     ],
     "evidenceRequired": true,
     "expiredTreatedAsAbsent": true
   },
   "jurisdictions": {
-    "supported": ["US", "CA"],
-    "pending": [{ "jurisdiction": "EU/EEA", "until": "WI-0040" }, { "jurisdiction": "UK", "until": "WI-0040" }],
-    "unknownOrUnsupported": { "outcome": "Deferred", "obligation": "DetermineJurisdiction" }
+    "supported": [
+      "US",
+      "CA"
+    ],
+    "pending": [
+      {
+        "jurisdiction": "EU/EEA",
+        "until": "WI-0040"
+      },
+      {
+        "jurisdiction": "UK",
+        "until": "WI-0040"
+      }
+    ],
+    "unknownOrUnsupported": {
+      "outcome": "Deferred",
+      "obligation": "DetermineJurisdiction"
+    }
   },
   "contentCheck": {
     "deterministic": true,
     "failureOutcome": "Rejected",
-    "elements": ["TruthfulSender", "NonDeceptiveSubject", "PostalAddress", "OptOutLink", "OptOutReplyKeyword", "Art14NoticeAtFirstContact"],
+    "elements": [
+      "TruthfulSender",
+      "NonDeceptiveSubject",
+      "PostalAddress",
+      "OptOutLink",
+      "OptOutReplyKeyword",
+      "Art14NoticeAtFirstContact"
+    ],
     "optOutMinimumValidityDays": 60
   },
   "optOutProcessing": {
-    "channels": ["Link", "ReplyKeyword", "FreeTextReply", "ListUnsubscribeHeader", "RecordedVerbalRequest"],
+    "channels": [
+      "Link",
+      "ReplyKeyword",
+      "FreeTextReply",
+      "ListUnsubscribeHeader",
+      "RecordedVerbalRequest"
+    ],
     "resultingRestriction": "Unsubscribed",
     "deadlineBusinessDays": 1,
     "recordReceiptAndProcessingTime": true
   },
   "sending": {
     "humanApprovalRequired": "every-outbound-message",
-    "senderAuthenticationBeforeRealSend": ["SPF", "DKIM", "DMARC"],
+    "senderAuthenticationBeforeRealSend": [
+      "SPF",
+      "DKIM",
+      "DMARC"
+    ],
     "legalReviewBeforeRealSend": true,
-    "providerLimits": { "Proton": { "deliveredObservable": false, "reconciliationKey": "Message-ID" } }
+    "providerLimits": {
+      "Proton": {
+        "deliveredObservable": false,
+        "reconciliationKey": "Message-ID"
+      }
+    }
   },
-  "endorsements": { "writtenConsentRequired": true, "materialConnectionDisclosed": true, "aiGeneratedTestimonialsAllowed": false },
-  "aiDisclosure": { "directAgentConversation": "disclose", "humanApprovedAiAssistedDraft": "not-labelled" },
+  "endorsements": {
+    "writtenConsentRequired": true,
+    "materialConnectionDisclosed": true,
+    "aiGeneratedTestimonialsAllowed": false
+  },
+  "aiDisclosure": {
+    "directAgentConversation": "disclose",
+    "humanApprovedAiAssistedDraft": "not-labelled"
+  },
   "personalData": {
     "plaintextInGit": false,
     "subjectReference": "opaque-id",
     "keyPerSubject": true,
-    "keyStore": { "default": "self-hosted-deletable", "managedKmsRequires": "owner-spending-decision" },
-    "erasure": { "destroyKey": true, "tombstoneEvent": true, "rewriteGitHistory": false },
+    "keyStore": {
+      "default": "self-hosted-deletable",
+      "managedKmsRequires": "owner-spending-decision"
+    },
+    "erasure": {
+      "destroyKey": true,
+      "tombstoneEvent": true,
+      "rewriteGitHistory": false
+    },
     "keyBackupRetentionShorterThanErasureDeadline": true,
-    "notStoredInV1": ["HealthOrAccessibilityNote", "Complaint", "BadgePhoto"],
-    "commercialStore": { "separatePrivateRepository": true, "forcePush": false, "writers": ["host-identity"], "credentialsForDevelopmentAgentsOrCi": false },
+    "notStoredInV1": [
+      "HealthOrAccessibilityNote",
+      "Complaint",
+      "BadgePhoto"
+    ],
+    "commercialStore": {
+      "separatePrivateRepository": true,
+      "forcePush": false,
+      "writers": [
+        "host-identity"
+      ],
+      "credentialsForDevelopmentAgentsOrCi": false
+    },
     "rpoHours": 24,
-    "loadTestBeforeProduction": { "scaleMultiple": 2, "covers": ["rate-limit", "contention"] }
+    "loadTestBeforeProduction": {
+      "scaleMultiple": 2,
+      "covers": [
+        "rate-limit",
+        "contention"
+      ]
+    }
+  },
+  "agentRestrictionSetting": {
+    "agentsMaySet": [
+      "Unsubscribed",
+      "ObjectedToProcessing"
+    ],
+    "agentsMayLift": false,
+    "failSafe": true,
+    "obligation": "ReviewRestriction",
+    "misclassificationCorrection": "operator-with-source-evidence"
+  },
+  "trackingConsent": {
+    "nonEssentialTracking": "prior-opt-in",
+    "unknownJurisdiction": "off",
+    "identityStitchingRequiresBasis": true,
+    "identityStitchingReversible": true,
+    "anonymousAnalytics": "aggregated",
+    "attributionLabelledAsModel": true
+  },
+  "deliverabilityThresholds": {
+    "spamComplaint": {
+      "campaignPauseCount": 1,
+      "senderPauseRatePercent": 0.1,
+      "senderPauseCountPer30Days": 2,
+      "windowDays": 30
+    },
+    "hardBounce": {
+      "campaignPauseRatePercent": 2,
+      "campaignWindowSends": 100,
+      "campaignMinimumCount": 2,
+      "senderPauseRatePercent": 5,
+      "senderWindowSends": 100,
+      "senderPauseCountPer7Days": 5,
+      "setsInvalidAddress": true
+    },
+    "resume": "human-transition"
   }
 }

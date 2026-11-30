@@ -248,6 +248,54 @@
     "updated": "2026-11-30"
   },
   {
+    "confidence": "medium",
+    "created": "2026-11-30",
+    "created_by_agent": "claude",
+    "decision_type": "domain",
+    "evidence": [],
+    "id": "DF-MERCATUS-DOM-2026-0006",
+    "path": "research/decisions/DF-MERCATUS-DOM-2026-0006--agent-fail-safe-restrictions-tracking-consent-stop-thresholds.md",
+    "provenance": {
+      "contributions": {
+        "EXE-20261130T232228252Z-f70739be": {
+          "actor": {
+            "id": "anthropic/claude-code",
+            "kind": "agent",
+            "model": "unknown",
+            "provider": "anthropic",
+            "runtime": "claude-code"
+          },
+          "at": "2026-11-30T23:23:26Z",
+          "operations": [
+            "created"
+          ],
+          "reason": "Record owner answer on REQ-EVAL-23/25 and researched stop thresholds (WI-0060)"
+        }
+      }
+    },
+    "related_documents": [
+      "research/decisions/DF-MERCATUS-DOM-2026-0003--amend-0001-decision-4-restriction-origin-and-unsubscribe-scope.md",
+      "research/decisions/DF-MERCATUS-DOM-2026-0005--outbound-compliance.md",
+      "requirements/DOMAIN-STATE-MODEL.md",
+      "requirements/PRODUCT-REQUIREMENTS.md",
+      "requirements/INTEGRATION-REQUIREMENTS.md",
+      "requirements/outbound-compliance.json",
+      "docs/requirements-evaluation/REQUIREMENTS-EVALUATION-2026-11.md"
+    ],
+    "status": "accepted",
+    "superseded_by": [],
+    "supersedes": [],
+    "tags": [
+      "domain",
+      "compliance",
+      "eligibility",
+      "deliverability",
+      "owner-decision"
+    ],
+    "title": "Fail-safe restriction setting by agents, website tracking consent, and initial bounce and complaint stop thresholds",
+    "updated": "2026-11-30"
+  },
+  {
     "confidence": "high",
     "created": "2026-10-09",
     "created_by_agent": "claude",

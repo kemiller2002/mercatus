@@ -183,7 +183,13 @@ Controls SHOULD include daily/campaign limits, duplicate prevention, rate/domain
 Sender authentication and deliverability (DF-MERCATUS-DOM-2026-0005; REQ-EVAL-36):
 - Outbound email MUST be sent from an Echelon-controlled domain whose SPF, DKIM and DMARC records are published and aligned. No real send may happen before that alignment is verified.
 - Commercial email SHOULD include `List-Unsubscribe` and `List-Unsubscribe-Post` (RFC 8058 one-click unsubscribe).
-- Bounce and complaint stop thresholds MUST be numeric in ChannelPolicy, and tested, before the first real send.
+- Bounce and complaint stop thresholds MUST be numeric in ChannelPolicy, and tested, before the first real send. The initial values (DF-MERCATUS-DOM-2026-0006) are below. Planning volume is about 2,000 messages a year, so count rules apply alongside rate rules, and whichever trips first wins:
+  - **Spam complaint, campaign:** any single spam complaint (a feedback-loop report, a recipient reply calling the message spam, or a postmaster report attributable to a campaign) pauses that campaign and opens a review obligation.
+  - **Spam complaint, sender:** a user-reported spam rate of 0.1% or more over a rolling 30 days, or a second complaint in any rolling 30 days, pauses all commercial sending until a human review. Gmail asks senders to stay below 0.1% and never reach 0.3%; Yahoo's bulk ceiling is 0.3%.
+  - **Hard bounce, campaign:** a hard-bounce rate of 2% or more over the campaign's last 100 sends (or all its sends, if fewer), once it has at least 2 hard bounces, pauses that campaign.
+  - **Hard bounce, sender:** a hard-bounce rate of 5% or more over the last 100 commercial sends, or 5 hard bounces in any rolling 7 days, pauses all commercial sending until a human review. 5% is the level at which Amazon SES places an account under review.
+  - Every hard bounce sets InvalidAddress on that address at once.
+  - Resuming a paused campaign or sender is a human transition that records actor, rationale and time.
 
 Proton Mail Bridge limits (recorded here; the adapter work is WI-0042, REQ-EVAL-12):
 - Proton gives no delivery receipt, so `Delivered` is not observable for Proton. SMTP acceptance by the Bridge means only that the provider accepted the message, never that it was delivered.

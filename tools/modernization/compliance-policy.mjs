@@ -141,6 +141,47 @@ const checkPersonalData = (doc) => {
   ];
 };
 
+// DF-MERCATUS-DOM-2026-0006 (owner answer 2026-11-30): fail-safe agent setting
+// (REQ-EVAL-23), tracking consent (REQ-EVAL-25) and the initial stop thresholds
+// (INT-17). Thresholds may only be made stricter without a new decision.
+const checkAgentSetting = (doc) => {
+  const a = doc.agentRestrictionSetting ?? {};
+  return [
+    ...rule(sameSet(RECIPIENT_ORIGINATED, a.agentsMaySet ?? []), "agents may set only recipient-originated restrictions"),
+    ...rule(a.agentsMayLift === false, "agents must never lift a restriction"),
+    ...rule(a.failSafe === true && a.obligation === "ReviewRestriction", "agent-set restrictions must be fail-safe with a ReviewRestriction obligation"),
+    ...rule(a.misclassificationCorrection === "operator-with-source-evidence", "a misclassification may be reversed only by an operator with the source message as evidence"),
+  ];
+};
+
+const checkTracking = (doc) => {
+  const t = doc.trackingConsent ?? {};
+  return [
+    ...rule(t.nonEssentialTracking === "prior-opt-in", "non-essential tracking must need prior opt-in consent"),
+    ...rule(t.unknownJurisdiction === "off", "non-essential tracking must be off for an unknown jurisdiction"),
+    ...rule(t.identityStitchingRequiresBasis === true && t.identityStitchingReversible === true, "identity stitching must need a recorded basis and be reversible"),
+    ...rule(t.anonymousAnalytics === "aggregated", "anonymous analytics must be aggregated"),
+    ...rule(t.attributionLabelledAsModel === true, "attribution must be labelled as a model"),
+  ];
+};
+
+const atMost = (v, max) => Number.isFinite(v) && v > 0 && v <= max;
+
+const checkThresholds = (doc) => {
+  const c = doc.deliverabilityThresholds?.spamComplaint ?? {};
+  const b = doc.deliverabilityThresholds?.hardBounce ?? {};
+  return [
+    ...rule(atMost(c.campaignPauseCount, 1), "a single spam complaint must pause its campaign"),
+    ...rule(atMost(c.senderPauseRatePercent, 0.1), "a spam rate of 0.1% or more must pause all sending"),
+    ...rule(atMost(c.senderPauseCountPer30Days, 2), "a second complaint in 30 days must pause all sending"),
+    ...rule(atMost(b.campaignPauseRatePercent, 2), "a hard-bounce rate of 2% or more must pause the campaign"),
+    ...rule(atMost(b.senderPauseRatePercent, 5), "a hard-bounce rate of 5% or more must pause all sending"),
+    ...rule(atMost(b.senderPauseCountPer7Days, 5), "5 hard bounces in 7 days must pause all sending"),
+    ...rule(b.setsInvalidAddress === true, "a hard bounce must set InvalidAddress"),
+    ...rule(doc.deliverabilityThresholds?.resume === "human-transition", "resuming after a pause must be a human transition"),
+  ];
+};
+
 // The domain model is the single source of truth for restriction names (DSM-07A):
 // every restriction in the policy must appear in section 7a.
 const checkAgainstDomainModel = (doc, dsmMarkdown) => {
@@ -162,5 +203,8 @@ export const checkCompliancePolicy = (doc, dsmMarkdown) =>
         ...checkContent(doc),
         ...checkSending(doc),
         ...checkPersonalData(doc),
+        ...checkAgentSetting(doc),
+        ...checkTracking(doc),
+        ...checkThresholds(doc),
         ...checkAgainstDomainModel(doc, dsmMarkdown),
       ]);

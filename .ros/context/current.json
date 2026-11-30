@@ -4,7 +4,7 @@
   "repository": "mercatus",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-10-06T09:48:42.847Z",
-  "updatedAt": "2026-11-30T22:26:34Z",
+  "updatedAt": "2026-11-30T23:23:50Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -1654,6 +1654,52 @@
       },
       "completedAt": "2026-11-30T22:26:34Z",
       "conclusion": "Owner decision applied to requirements; implementation is WI-0058, WI-0059; REQ-EVAL-23/25 await owner in WI-0060"
+    },
+    {
+      "id": "WI-0060",
+      "type": "task",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "research/decisions/DF-MERCATUS-DOM-2026-0006--agent-fail-safe-restrictions-tracking-consent-stop-thresholds.md"
+        },
+        {
+          "type": "implementation",
+          "path": "requirements/INTEGRATION-REQUIREMENTS.md"
+        },
+        {
+          "type": "tests",
+          "path": "tools/modernization/compliance-policy.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-30T23:23:50Z",
+      "telemetryExecutionIds": [
+        "EXE-20261130T232228252Z-f70739be"
+      ],
+      "latestCheckpoint": {
+        "id": "7a1edd412c292d1a5871a9bd",
+        "recordedAt": "2026-11-30T23:23:49Z",
+        "executionId": "EXE-20261130T232228252Z-f70739be",
+        "repository": "mercatus",
+        "branch": "claude/mercatus-wi-0037-0039-decisions-ph5um0",
+        "commit": "74150d10b6b2e960831f404a8294335eea13dd5e",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/mercatus"
+        },
+        "remoteBranch": "claude/mercatus-wi-0037-0039-decisions-ph5um0",
+        "remoteCommit": "74150d10b6b2e960831f404a8294335eea13dd5e",
+        "summary": "DF-MERCATUS-DOM-2026-0006 and requirement amendments pushed",
+        "nextAction": "Complete WI-0060; open PR",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T23:23:50Z",
+      "conclusion": "Owner answer applied; implementation in WI-0058/WI-0059"
     }
   ]
 }

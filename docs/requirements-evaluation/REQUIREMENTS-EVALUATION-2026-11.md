@@ -440,7 +440,7 @@ Each finding is either applied in WI-0036 or filed as a Praxis work item. Findin
 | REQ-EVAL-31 (partial) | **Applied:** PRD-01.1, PRD-25 and DVR-03 say Praxis (formerly ROS). The template context and handoff text remain for WI-0044. |
 | REQ-EVAL-01, -07, -20, -21, -35 | WI-0037 (high). **Applied 2026-11-30** (DF-MERCATUS-DOM-2026-0004); implementation WI-0055 to WI-0057 |
 | REQ-EVAL-03 | WI-0038 (high) |
-| REQ-EVAL-02, -04, -05, -13, -23, -24, -25, -36, -38, -39 | WI-0039 (high, owner decision). **Applied 2026-11-30** except -23 and -25 (DF-MERCATUS-DOM-2026-0003, -0005); implementation WI-0058, WI-0059; -23 and -25 await the owner in WI-0060 |
+| REQ-EVAL-02, -04, -05, -13, -23, -24, -25, -36, -38, -39 | WI-0039 (high, owner decision). **Applied 2026-11-30** except -23 and -25 (DF-MERCATUS-DOM-2026-0003, -0005); implementation WI-0058, WI-0059; -23 and -25 applied in WI-0060 (DF-MERCATUS-DOM-2026-0006) |
 | REQ-EVAL-06, -34 | WI-0040 (high) |
 | REQ-EVAL-08, -09, -10, -22 | WI-0041 (high) |
 | REQ-EVAL-11, -12 | WI-0042 (high) |
