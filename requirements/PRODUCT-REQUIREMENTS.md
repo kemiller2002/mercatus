@@ -374,7 +374,7 @@ The persistence design MUST address:
 - optimistic version checks;
 - merge conflicts;
 - atomicity boundaries;
-- immutable history;
+- immutable history (Git history is never rewritten; erasure works by key destruction, `PRD-27.1`);
 - schema/version migration;
 - large-history growth;
 - repository API limits;
@@ -386,6 +386,39 @@ The persistence design MUST address:
 - separation of secrets from commercial state.
 
 Git commit success MUST NOT be confused with successful external commercial effects.
+
+The persistence contract MUST state the unit of atomic write, the branch and ref strategy and its expected contention at planning scale, the GitHub API budget per accepted transition and the behaviour when rate-limited, maximum file and repository size with an archival trigger, and that search and data-subject lookup use a rebuildable local index, never GitHub search (REQ-EVAL-21).
+
+A GitHub rate-limit and contention load test at 2x planning scale MUST pass before production use of the store (DF-MERCATUS-DOM-2026-0004).
+
+The recovery point objective for commercial state is 24 hours: commercial state MUST be backed up to an independent location at least daily, and restriction and consent history MUST be included and verifiable after a restore (REQ-EVAL-35, DF-MERCATUS-DOM-2026-0004).
+
+### 27.1 Personal-data placement
+
+ID: `PRD-27.1`
+
+Decided in DF-MERCATUS-DOM-2026-0004 (owner decision OWNER-2026-11-30-03; REQ-EVAL-01, -07, -35).
+
+- Personal data and communication content MUST NOT be committed in plaintext to any Git history.
+- Commercial state MUST refer to people only by opaque subject identifiers. A subject identifier MUST NOT be derived from personal data (no hash of an email address or name).
+- Personal-data payloads MAY enter Git only encrypted with a key that belongs to exactly one data subject (crypto-shredding). Subject keys MUST be held outside Git, in a key store that supports true deletion.
+- Erasure of a subject MUST destroy that subject's key and MUST append a tombstone event recording the subject id, time, basis and actor. Erasure MUST NOT rewrite Git history. Every aggregate that references an erased subject MUST stay valid and MUST render the subject as erased.
+- `DSM-22`'s "does not erase historical evidence" applies to non-personal evidence and to tombstoned references only.
+- Backups of the key store MUST keep a retention window shorter than the erasure deadline, so a destroyed key cannot outlive the deadline in any backup. The deadline is set by the data-subject-request workflow (WI-0040); until it is, the erasure deadline is 30 days.
+- The default key store is free, self-hosted, supports true deletion and rotates its backups. A managed KMS needs a separate owner spending decision.
+- These sensitive data classes MUST NOT be stored in v1, encrypted or not: health and accessibility notes (including the `PRD-29` accessibility notes), complaints, and badge or business-card photos.
+- Until the key store and the separate commercial store (`PRD-27.2`) exist, the repository holds synthetic data only (DF-MERCATUS-DOM-2026-0002, SDP-01 to SDP-06).
+
+### 27.2 Separate commercial store
+
+ID: `PRD-27.2`
+
+Decided in DF-MERCATUS-DOM-2026-0004 (REQ-EVAL-20).
+
+- Commercial state MUST live in a separate private repository with its own access list, never in the source-code repository.
+- Branch protection on that repository MUST forbid force-push. Only the host identity may write to it.
+- Development agents and CI MUST NOT receive credentials for the commercial store.
+- Test fixtures MUST be synthetic.
 
 ## 28. Mobile requirements
 
@@ -412,6 +445,8 @@ ID: `PRD-29`
 The system SHOULD support an event/conference mode optimized for rapid capture.
 
 It SHOULD permit pre-event target research, introductions/meeting requests, on-site conversation/evidence capture, contact context, accessibility notes relevant to interaction logistics, follow-up obligations, post-event personalized outreach, conversion tracking, and event-level learning.
+
+In v1, accessibility notes about a named person and badge or business-card photos MUST NOT be stored (`PRD-27.1`).
 
 ## 30. Claim governance
 

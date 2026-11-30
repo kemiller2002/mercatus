@@ -34,8 +34,9 @@ Commit and push, then `./praxis work checkpoint --id ID --occurred-at NOW
 
 ## Next action
 
-Owner decisions WI-0039 and WI-0044; first-slice readiness WI-0037 and WI-0038;
-then the specification fixes WI-0015, WI-0022, WI-0025, WI-0029.
+Owner decisions WI-0044 and WI-0060; then the specification fixes WI-0015,
+WI-0022, WI-0025, WI-0029. Personal-data and outbound-compliance
+implementation is WI-0055 to WI-0059.
 
 ## WI-0012: domain model and workflow validation gate (2026-11-08)
 
@@ -146,3 +147,30 @@ then the specification fixes WI-0015, WI-0022, WI-0025, WI-0029.
   failed on the optional Aegis 1.0.0 declaration in `.echelon/foundations.json`
   (not in `conditor.json`, so Conditor does not move it). It is now 2.0.2, and
   `docs/ui/UI-INTEGRATION.md` names Aegis 2.0.2 for the first UI slice.
+
+## WI-0037 and WI-0039: personal-data placement and outbound compliance (2026-11-30)
+
+- Applied owner decision OWNER-2026-11-30-03 ("Accept all", recorded in
+  `kemiller2002/echelon-organization-administration` `work-queue/DECISIONS.md`).
+  Not legal advice; legal review is required before any real send.
+- Decision records: DF-MERCATUS-DOM-2026-0003 (amends DOM-0001 Decision 4:
+  recipient-originated restrictions lift only on recorded consent; default
+  unsubscribe scope is all offerings and channels), DF-MERCATUS-DOM-2026-0004
+  (crypto-shredding, separate host-only store, no sensitive classes in v1,
+  key-backup retention, 24 h RPO, 2x load test, free self-hosted key store)
+  and DF-MERCATUS-DOM-2026-0005 (outbound compliance).
+- Requirements: `PRD-27` amended, `PRD-27.1` and `PRD-27.2` added, `PRD-29`
+  limited; `DSM-07A`, `DSM-22`, `INT-11`, `INT-15`, `INT-17` amended;
+  `INT-15.1` and `INT-22` added; DOMAIN-VERIFICATION items 21 to 24 (erasure,
+  lawful-basis, message-compliance, opt-out-by-free-text) and a `DVR-02`
+  plaintext-personal-data check.
+- Executable now: `requirements/outbound-compliance.json` with
+  `tools/modernization/compliance-policy.mjs` (CHK-COMP-01, in the gate and
+  `npm run test:modernization`), and CHK-DATA-01 rejects fixture fields for
+  the excluded sensitive classes. Traceability: 5 new requirement IDs, 8 new
+  domain rules (specified, unimplemented), TST-21 to TST-24; coverage
+  baseline 99 listed, 93 linked.
+- Follow-up work: WI-0055 key store and crypto-shredding; WI-0056 separate
+  commercial repository and RPO; WI-0057 persistence contract and load test;
+  WI-0058 F# outbound compliance gate and tests; WI-0059 SPF/DKIM/DMARC,
+  thresholds and legal review; WI-0060 owner decision on REQ-EVAL-23 and -25.

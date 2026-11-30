@@ -157,20 +157,39 @@ ID: `DSM-07A`
 CommunicationEligibility is the single source of truth for whether, and how, a contact or an organization may be contacted. No other aggregate, projection, campaign, or agent may hold its own copy of this decision (DF-MERCATUS-DOM-2026-0001).
 
 Restrictions (negative):
-DoNotContact, Unsubscribed, InvalidAddress at contact scope; DoNotEngage at organization scope.
+DoNotContact, Unsubscribed, ObjectedToProcessing, InvalidAddress at contact scope; DoNotEngage at organization scope.
+
+Restriction origin (DF-MERCATUS-DOM-2026-0003, amending DF-MERCATUS-DOM-2026-0001 Decision 4):
+- recipient-originated: Unsubscribed, ObjectedToProcessing. These record the data subject's own instruction.
+- operator-originated: DoNotContact, DoNotEngage, InvalidAddress. These record Echelon's own decision or an observed fact.
 
 Permissions (positive):
 RelationshipOnly, MarketingAllowed, DirectOutreachAllowed, ExistingCustomer.
+
+Permission provenance (DF-MERCATUS-DOM-2026-0005). Every permission MUST record:
+- basis: Consent, ImpliedConsent, LegitimateInterest, ExistingCustomer, Referral or Unknown;
+- purpose: marketing, relationship or transactional;
+- channel(s);
+- jurisdiction(s) (`INT-15.1`);
+- evidence: the observation or reference, the consent wording or its version, and the time it was given;
+- expiry (`validUntil`) where the basis is time-limited, and `invalidatedBy` where a fact such as the end of an affiliation ends it;
+- the actor who recorded it.
 
 Invariants:
 - a negative always overrides a positive, at any scope: an organization-level DoNotEngage blocks every contact affiliated with that organization, whatever that contact's own permissions;
 - a restriction is active from the moment it is set until it is explicitly lifted; it is evaluated at send time, not only when a target is added;
 - a restriction can be lifted only by an explicit, authorized transition that records actor, rationale, and time; it never lapses through campaign membership, inference, elapsed time, or agent action;
+- a recipient-originated restriction can be lifted only on new, recorded, affirmative consent from the data subject, with that consent as evidence; operator rationale alone never lifts it;
+- an operator-originated restriction can be lifted by an authorized operator transition that records actor, rationale and time;
 - lifting a restriction does not delete it: the history of when it was set and lifted is retained;
-- eligibility for a contact is derived as: blocked if any applicable restriction (contact scope or any current organization affiliation) is active, otherwise the granted permissions.
+- an unsubscribe applies by default to all commercial communication from Echelon and all its offerings, on all channels; a narrower scope applies only when the recipient explicitly chose it, and that choice is recorded as evidence;
+- an opt-out received by any channel (link, reply keyword, free-text reply, header or a note of a verbal request) MUST become an Unsubscribed restriction within one business day of receipt, recording receipt time and processing time (`INT-22`);
+- a permission with basis Unknown, or with no evidence, MUST NOT authorize a commercial message;
+- a permission authorizes only its own purpose, channels and jurisdictions; an expired or invalidated permission is treated as absent at send time; restrictions keep the no-lapse rule;
+- eligibility for a contact is derived as: blocked if any applicable restriction (contact scope or any current organization affiliation) is active, otherwise the granted permissions that are in scope, unexpired and evidenced.
 
 Capabilities:
-CanSetRestriction, CanLiftRestriction, CanGrantPermission. Agents MUST NOT hold CanLiftRestriction.
+CanSetRestriction, CanLiftRestriction, CanGrantPermission. Agents MUST NOT hold CanLiftRestriction. Lifting a recipient-originated restriction additionally requires the recorded consent evidence; holding CanLiftRestriction is not enough.
 
 ## 8. Lead
 
@@ -354,7 +373,7 @@ A Decision SHOULD retain options, evidence, assumptions, unknowns, risks, revers
 
 ID: `DSM-22`
 
-- DoNotContact/Unsubscribed/DoNotEngage dominates campaign intent; a negative eligibility restriction always overrides a positive permission (section 7a).
+- DoNotContact/Unsubscribed/ObjectedToProcessing/DoNotEngage dominates campaign intent; a negative eligibility restriction always overrides a positive permission (section 7a).
 - Each fact has exactly one authoritative owner; other aggregates and projections reference it rather than copy it.
 - Stale evidence cannot silently authorize current consequential transitions.
 - Human approval is version-specific.

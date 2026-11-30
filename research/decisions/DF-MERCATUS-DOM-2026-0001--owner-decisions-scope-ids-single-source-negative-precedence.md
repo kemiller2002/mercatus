@@ -4,7 +4,7 @@ title: "Owner decisions: Sales and Marketing scope, stable requirement IDs, one 
 status: accepted
 decision_type: domain
 created: 2026-11-08
-updated: 2026-11-08
+updated: 2026-11-30
 created_by_agent: claude
 confidence: high
 supersedes: []
@@ -15,6 +15,7 @@ related_documents:
   - requirements/DOMAIN-STATE-MODEL.md
   - requirements/INTEGRATION-REQUIREMENTS.md
   - PROJECT-CHARTER.md
+  - research/decisions/DF-MERCATUS-DOM-2026-0003--amend-0001-decision-4-restriction-origin-and-unsubscribe-scope.md
 tags: [domain, requirements, eligibility, governance, owner-decision]
 provenance:
   contributions:
@@ -28,6 +29,16 @@ provenance:
         model: unknown
         runtime: claude-code
       reason: "Record owner decisions on scope, stable requirement IDs, single source of truth and negative eligibility precedence"
+    EXE-20261130T222020137Z-bbe633c9:
+      operations: [modified]
+      at: 2026-11-30T22:26:11Z
+      actor:
+        kind: agent
+        id: anthropic/claude-code
+        provider: anthropic
+        model: unknown
+        runtime: claude-code
+      reason: "Note amendment of Decision 4 by DF-MERCATUS-DOM-2026-0003"
 ---
 
 # DF-MERCATUS-DOM-2026-0001: Owner decisions from the domain model audit
@@ -115,6 +126,12 @@ specifications:
    not lift restrictions.
 4. Lifting keeps history. The record of when a restriction was set and lifted
    is retained.
+
+**Amended 2026-11-30 by DF-MERCATUS-DOM-2026-0003.** Point 3 now applies
+only to operator-originated restrictions (DoNotContact, DoNotEngage,
+InvalidAddress). Recipient-originated restrictions (Unsubscribed,
+ObjectedToProcessing) lift only on new, recorded, affirmative consent, and the
+default unsubscribe scope is all Echelon offerings and all channels.
 
 ## Consequences
 

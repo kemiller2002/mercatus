@@ -26,6 +26,12 @@ ID: `DVR-01`
 18. Agent authority tests.
 19. Cost/budget stop tests.
 20. Scenario tests corresponding to every scenario in SCENARIOS-AND-EXPANSION.md.
+21. Erasure tests (`PRD-27.1`): after subject S is erased, no plaintext of S is recoverable from the store, projections, caches, fixtures, logs or key-store backups older than the retention window; a tombstone event exists for S; every aggregate that referenced S is still valid and shows S as erased; no Git history was rewritten.
+22. Lawful-basis and jurisdiction tests (`DSM-07A`, `INT-11`, `INT-15.1`): a permission with basis Unknown, or without evidence, never authorizes a commercial send; a permission outside its purpose, channel or jurisdiction, or past its expiry, is treated as absent; an Unknown or unsupported jurisdiction gives `Deferred [DetermineJurisdiction]`; a recipient-originated restriction is not lifted by operator rationale and is lifted only with recorded affirmative consent; an operator-originated restriction is lifted by an authorized operator.
+23. Message-compliance tests (`INT-22`): a message missing any mandatory element (truthful sender, non-deceptive subject, postal address, link opt-out, reply-keyword opt-out, opt-out valid for at least 60 days, GDPR Art. 14 notice at first contact) is Rejected and names the missing elements; a complete message passes; the check gives the same result for the same input and policy version; no message is sent without human approval.
+24. Opt-out-by-free-text tests (`INT-22`, `DSM-07A`): an opt-out by link, reply keyword, free-text reply, `List-Unsubscribe` header or recorded verbal request produces an Unsubscribed restriction within one business day, scoped to all offerings and channels by default, with receipt and processing times recorded; a later send to that contact is blocked.
+
+The executable specification checks for the accepted outbound-compliance policy (`requirements/outbound-compliance.json`) and the synthetic-data rules run now (CHK-COMP-01, CHK-DATA-01). Items 21 to 24 become domain tests when the stores, crypto and sending are implemented.
 
 ## Architecture tests
 
@@ -36,6 +42,7 @@ Tests MUST detect:
 - direct provider calls from agents;
 - domain mutation bypassing transition functions;
 - secrets committed as domain data;
+- personal data, or a sensitive data class excluded by `PRD-27.1`, committed in plaintext to Git history;
 - projections used as canonical write models;
 - public claims without required evidence/approval;
 - unsupported use of JavaScript where Limen/F# should own application behavior.

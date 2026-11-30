@@ -102,7 +102,11 @@ First contact requires human approval.
 
 ID: `INT-11`
 
-The system MUST model CommunicationEligibility as defined in DOMAIN-STATE-MODEL section 7a (`DSM-07A`): restrictions DoNotContact, Unsubscribed, InvalidAddress and organization-level DoNotEngage; permissions RelationshipOnly, MarketingAllowed, DirectOutreachAllowed, ExistingCustomer. A restriction always overrides a permission and stays active until explicitly lifted.
+The system MUST model CommunicationEligibility as defined in DOMAIN-STATE-MODEL section 7a (`DSM-07A`): restrictions DoNotContact, Unsubscribed, ObjectedToProcessing, InvalidAddress and organization-level DoNotEngage; permissions RelationshipOnly, MarketingAllowed, DirectOutreachAllowed, ExistingCustomer. A restriction always overrides a permission and stays active until explicitly lifted.
+
+Every permission MUST carry the provenance defined in `DSM-07A`: basis, purpose, channel, jurisdiction, evidence, expiry and the recording actor. A permission with basis Unknown, or with no evidence, MUST NOT authorize a commercial send. Send-time eligibility MUST check basis, scope (purpose, channel, jurisdiction), expiry and evidence, not only the absence of restrictions.
+
+Recipient-originated restrictions (Unsubscribed, ObjectedToProcessing) lift only on new, recorded, affirmative consent from the data subject. Operator-originated restrictions (DoNotContact, DoNotEngage, InvalidAddress) are lifted by an authorized operator transition. An unsubscribe covers all Echelon offerings and all channels unless the recipient explicitly chose a narrower scope (DF-MERCATUS-DOM-2026-0003).
 
 Capabilities MAY include CanSendMarketingEmail, CanSendDirectPersonalEmail, and CanSendTransactionalEmail.
 
@@ -145,6 +149,20 @@ ChannelPolicy SHOULD define allowed/prohibited operations, approvals, automation
 
 Agents MUST request domain transitions such as RequestPublication or RequestOutreach rather than call provider APIs directly.
 
+ChannelPolicy MUST include the versioned jurisdiction rule set (`INT-15.1`) and MUST state, per channel, the AI-disclosure rule from `INT-22`.
+
+### Jurisdiction rules
+
+ID: `INT-15.1`
+
+Decided in DF-MERCATUS-DOM-2026-0005 (REQ-EVAL-13).
+
+- ChannelPolicy MUST include a versioned JurisdictionRuleSet listing the supported jurisdictions and, for each, its consent model, required message content, opt-out deadline and any business-to-business exemption.
+- The supported jurisdictions are the United States and Canada. No other jurisdiction is supported.
+- Each CampaignTarget MUST carry a determined jurisdiction with evidence.
+- A commercial send to a target whose jurisdiction is Unknown, or is not supported, MUST produce `Deferred [DetermineJurisdiction]`. Unknown never bypasses an invariant (`DSM-22`).
+- EU/EEA and UK recipients stay unsupported until the data-subject-rights and compliance-ownership work (WI-0040) is done and the owner adds them to the rule set.
+
 ## Publishing
 
 ID: `INT-16`
@@ -161,6 +179,16 @@ ID: `INT-17`
 The system SHOULD optimize for high-quality conversations rather than volume.
 
 Controls SHOULD include daily/campaign limits, duplicate prevention, rate/domain throttling where relevant, bounce/rejection monitoring, immediate unsubscribe enforcement, review of new campaigns, and stop thresholds.
+
+Sender authentication and deliverability (DF-MERCATUS-DOM-2026-0005; REQ-EVAL-36):
+- Outbound email MUST be sent from an Echelon-controlled domain whose SPF, DKIM and DMARC records are published and aligned. No real send may happen before that alignment is verified.
+- Commercial email SHOULD include `List-Unsubscribe` and `List-Unsubscribe-Post` (RFC 8058 one-click unsubscribe).
+- Bounce and complaint stop thresholds MUST be numeric in ChannelPolicy, and tested, before the first real send.
+
+Proton Mail Bridge limits (recorded here; the adapter work is WI-0042, REQ-EVAL-12):
+- Proton gives no delivery receipt, so `Delivered` is not observable for Proton. SMTP acceptance by the Bridge means only that the provider accepted the message, never that it was delivered.
+- The adapter MUST generate a unique `Message-ID` per external effect and use it as the idempotency and reconciliation key. An Unknown effect is reconciled by finding that `Message-ID` in the Sent folder over IMAP before any retry.
+- Bounces, auto-replies and unsubscribe replies arrive as inbound mail and MUST be parsed from IMAP into canonical inbound events.
 
 ## Reliability
 
@@ -203,3 +231,32 @@ ID: `INT-21`
 17. Publishing workflows
 18. Multi-channel orchestration
 19. Cross-provider analytics and learning
+
+## Outbound message compliance
+
+ID: `INT-22`
+
+Decided in DF-MERCATUS-DOM-2026-0005 (owner decision OWNER-2026-11-30-03; REQ-EVAL-04, -38, -39). This is not legal advice. Legal review is required before any real send.
+
+Pre-approval content check:
+- Every outbound commercial message MUST pass a deterministic compliance check before it can be approved. A message that fails any element MUST be Rejected with the failing elements named.
+- The check verifies: a truthful sender (From and Reply-To identify Echelon) and a subject that is not deceptive; Echelon's postal address; an opt-out by link and by reply keyword, each valid for at least 60 days after the send; and, when the message is the first communication to the data subject, a privacy notice meeting GDPR Art. 14.
+- The check MUST also apply the content rules of the target's jurisdiction from `INT-15.1`.
+- The check is deterministic: the same message, target and policy version always give the same result.
+
+Opt-out processing:
+- An opt-out received by any channel (link, reply keyword, free-text reply, `List-Unsubscribe` header or a note of a verbal request) MUST become an Unsubscribed restriction (`DSM-07A`) within one business day of receipt.
+- The system MUST record the receipt time and the processing time of every opt-out.
+- The default scope of the restriction is all Echelon offerings and all channels (DF-MERCATUS-DOM-2026-0003).
+
+Lawful basis:
+- A commercial send requires an in-scope, unexpired permission with evidence and a basis other than Unknown (`DSM-07A`, `INT-11`), and a supported jurisdiction (`INT-15.1`).
+
+Approval, testimonials and AI:
+- Every outbound message MUST be approved by a human before it is sent. No outbound message is sent autonomously.
+- A testimonial or endorsement MUST have the endorser's written consent on record and MUST disclose any material connection between the endorser and Echelon.
+- AI-generated testimonials are prohibited.
+- When an automated agent converses directly with a person, the conversation MUST disclose that the person is talking to an AI. A draft written with AI assistance and approved by a human is not labelled as AI.
+
+Release gate:
+- No real outbound send may happen until this check, the jurisdiction rule set (`INT-15.1`), SPF/DKIM/DMARC alignment (`INT-17`) and legal review are all in place (Gate B in REQ-EVAL-32).

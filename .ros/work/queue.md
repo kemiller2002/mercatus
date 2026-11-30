@@ -39,9 +39,9 @@
 | WI-0034 | FND-23/24: Define first-contact approval scope and the targets of CampaignTarget.Converted and Signal.ConvertedToWork | captured | modernization, domain-audit | medium |
 | WI-0035 | Install Conditor locally, repair the Conditor lock drift and move mercatus to echelon-current 1.39.0 (Praxis, Ordo, Limen, Forma, Folio, echelon-theme) | complete |  | medium |
 | WI-0036 | Evaluate all requirements, research Forma/Folio/Limen integration, and review the UI contracts so Mercatus screens use Forma and Folio | complete |  | medium |
-| WI-0037 | REQ-EVAL-01/07/20/21/35: Decide personal-data placement (crypto-shredding or deletable store), data classes, separate access-controlled commercial store, GitHub limits and backup/RPO before any real personal data is written | ready | requirements-evaluation,privacy,persistence | high |
+| WI-0037 | REQ-EVAL-01/07/20/21/35: Decide personal-data placement (crypto-shredding or deletable store), data classes, separate access-controlled commercial store, GitHub limits and backup/RPO before any real personal data is written | active | requirements-evaluation,privacy,persistence | high |
 | WI-0038 | REQ-EVAL-03: Rewrite PRD-25 as a MUST with numbered acceptance criteria, a synthetic-data policy and a LearningRecord definition (first-slice readiness checklist) | complete | requirements-evaluation,first-slice | high |
-| WI-0039 | REQ-EVAL-02/04/05/13/23/24/25/36/38/39: Outbound compliance gate B: lawful basis and consent provenance on DSM-07A, message content and opt-out SLA, unsubscribe scope and lifting rule (owner amendment of DF-MERCATUS-DOM-2026-0001), jurisdiction default-deny, deliverability, endorsements, AI disclosure | ready | requirements-evaluation,compliance,owner-decision | high |
+| WI-0039 | REQ-EVAL-02/04/05/13/23/24/25/36/38/39: Outbound compliance gate B: lawful basis and consent provenance on DSM-07A, message content and opt-out SLA, unsubscribe scope and lifting rule (owner amendment of DF-MERCATUS-DOM-2026-0001), jurisdiction default-deny, deliverability, endorsements, AI disclosure | active | requirements-evaluation,compliance,owner-decision | high |
 | WI-0040 | REQ-EVAL-06/34: Data-subject-rights workflow, retention schedule and compliance ownership (controller, LIA, DPIA, ROPA) | captured | requirements-evaluation,privacy,compliance | high |
 | WI-0041 | REQ-EVAL-08/09/10/22: Agent security: untrusted ingested content and prompt-injection tests, command gateway (agents never hold store write credentials), human authentication and step-up, secrets management | captured | requirements-evaluation,security | high |
 | WI-0042 | REQ-EVAL-11/12: Provider terms assessment (Reddit approval and deletion sync, LinkedIn manual assist) and Proton Mail Bridge realities (Message-ID reconciliation, no Delivered state) | captured | requirements-evaluation,integration | high |
@@ -57,3 +57,9 @@
 | WI-0052 | Draft machine-readable transition tables for the first-slice aggregates with a validator in the gate (proposal for owner acceptance under WI-0015, WI-0016, WI-0022, WI-0023, WI-0026) | complete | first-slice,proposal,domain | high |
 | WI-0053 | Upgrade to echelon-current 1.42.0 (registry authority 1.39.0 -> 1.42.0, Aegis declaration 1.0.0 -> 2.0.2) | complete |  | medium |
 | WI-0054 | Upgrade to echelon-current 1.43.0 (Praxis 3.26.0) | complete |  | medium |
+| WI-0055 | Implement crypto-shredding: per-subject keys in a free self-hosted deletable key store with backup rotation | captured | compliance | high |
+| WI-0056 | Provision the separate private commercial-state repository with host-only writes and a 24-hour RPO | captured | compliance | high |
+| WI-0057 | GitHub rate-limit and contention load test at 2x planning scale before production use of the store | captured | compliance | high |
+| WI-0058 | Implement the outbound compliance gate in the F# domain: permission provenance, restriction origin, jurisdiction default-deny, content check, opt-out processing | captured | compliance | high |
+| WI-0059 | Gate B prerequisites before any real send: SPF/DKIM/DMARC alignment, numeric bounce and complaint thresholds, and legal review | captured | compliance | high |
+| WI-0060 | Owner decision: agent fail-safe CanSetRestriction (REQ-EVAL-23) and website tracking consent (REQ-EVAL-25) | captured | compliance | medium |
