@@ -4,7 +4,7 @@
   "repository": "mercatus",
   "actor": "anthropic/claude-code",
   "startedAt": "2026-10-06T09:48:42.847Z",
-  "updatedAt": "2026-11-30T22:20:19Z",
+  "updatedAt": "2026-11-30T22:26:34Z",
   "baselineDirtyPaths": [],
   "workItems": [
     {
@@ -1558,24 +1558,102 @@
     {
       "id": "WI-0037",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-11-30T22:20:19Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "research/decisions/DF-MERCATUS-DOM-2026-0004--personal-data-placement-crypto-shredding.md"
+        },
+        {
+          "type": "implementation",
+          "path": "requirements/PRODUCT-REQUIREMENTS.md"
+        },
+        {
+          "type": "tests",
+          "path": "tools/modernization/compliance-policy.test.mjs"
+        },
+        {
+          "type": "tests",
+          "path": "tools/modernization/data-policy.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-30T22:26:32Z",
       "telemetryExecutionIds": [
         "EXE-20261130T222019913Z-059ee2ba"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "825898d08042c31846f09104",
+        "recordedAt": "2026-11-30T22:26:31Z",
+        "executionId": "EXE-20261130T222019913Z-059ee2ba",
+        "repository": "mercatus",
+        "branch": "claude/mercatus-wi-0037-0039-decisions-ph5um0",
+        "commit": "87c58ee31338a0c1496bfeb58fe408b403a15ef4",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/mercatus"
+        },
+        "remoteBranch": "claude/mercatus-wi-0037-0039-decisions-ph5um0",
+        "remoteCommit": "87c58ee31338a0c1496bfeb58fe408b403a15ef4",
+        "summary": "PRD-27/27.1/27.2, erasure test class, DF-MERCATUS-DOM-2026-0004 and CHK-COMP-01 committed and pushed",
+        "nextAction": "Complete WI-0037; implementation continues in WI-0055 to WI-0057",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T22:26:32Z",
+      "conclusion": "Owner decision applied to requirements; implementation is WI-0055 to WI-0057"
     },
     {
       "id": "WI-0039",
       "type": "task",
-      "state": "active",
-      "semanticState": "active",
-      "evidence": [],
-      "updatedAt": "2026-11-30T22:20:19Z",
+      "state": "complete",
+      "semanticState": "complete",
+      "evidence": [
+        {
+          "type": "implementation",
+          "path": "research/decisions/DF-MERCATUS-DOM-2026-0005--outbound-compliance.md"
+        },
+        {
+          "type": "implementation",
+          "path": "research/decisions/DF-MERCATUS-DOM-2026-0003--amend-0001-decision-4-restriction-origin-and-unsubscribe-scope.md"
+        },
+        {
+          "type": "implementation",
+          "path": "requirements/INTEGRATION-REQUIREMENTS.md"
+        },
+        {
+          "type": "tests",
+          "path": "tools/modernization/compliance-policy.test.mjs"
+        }
+      ],
+      "updatedAt": "2026-11-30T22:26:34Z",
       "telemetryExecutionIds": [
         "EXE-20261130T222020137Z-bbe633c9"
-      ]
+      ],
+      "latestCheckpoint": {
+        "id": "2a24d611eac37443b0f0d98d",
+        "recordedAt": "2026-11-30T22:26:31Z",
+        "executionId": "EXE-20261130T222020137Z-bbe633c9",
+        "repository": "mercatus",
+        "branch": "claude/mercatus-wi-0037-0039-decisions-ph5um0",
+        "commit": "87c58ee31338a0c1496bfeb58fe408b403a15ef4",
+        "remote": {
+          "name": "origin",
+          "url": "https://github.com/kemiller2002/mercatus"
+        },
+        "remoteBranch": "claude/mercatus-wi-0037-0039-decisions-ph5um0",
+        "remoteCommit": "87c58ee31338a0c1496bfeb58fe408b403a15ef4",
+        "summary": "DSM-07A, INT-11/15/15.1/17/22, DVR items 22-24, DF-MERCATUS-DOM-2026-0003/0005 committed and pushed",
+        "nextAction": "Complete WI-0039; implementation continues in WI-0058, WI-0059; owner decision WI-0060",
+        "verification": {
+          "status": "verified",
+          "mechanism": "git-remote-observation"
+        }
+      },
+      "completedAt": "2026-11-30T22:26:34Z",
+      "conclusion": "Owner decision applied to requirements; implementation is WI-0058, WI-0059; REQ-EVAL-23/25 await owner in WI-0060"
     }
   ]
 }

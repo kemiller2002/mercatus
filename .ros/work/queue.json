@@ -857,10 +857,10 @@
         "requirements-evaluation,privacy,persistence"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-11-14T10:17:31.784Z",
-      "updatedAt": "2026-11-30T22:20:18Z",
+      "updatedAt": "2026-11-30T22:26:32Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
@@ -903,10 +903,10 @@
         "requirements-evaluation,compliance,owner-decision"
       ],
       "priority": "high",
-      "status": "ready",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-11-14T10:17:32.377Z",
-      "updatedAt": "2026-11-30T22:20:18Z",
+      "updatedAt": "2026-11-30T22:26:34Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
