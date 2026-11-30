@@ -44,3 +44,16 @@ test("lookalike domains do not count as reserved", () => {
   const v = checkFixtures([json("fixtures/x.json", { synthetic: true, email: "a@example.com.evil.io", site: "https://notexample.com" })]);
   assert.equal(v.length, 2);
 });
+
+test("fixtures must not model sensitive classes that v1 never stores (PRD-27.1)", () => {
+  const f = json("fixtures/slice.json", {
+    synthetic: true,
+    contacts: [{ email: "ada@northwind.example", accessibilityNote: "x", profile: { badge_photo: "b.png" } }],
+    complaints: [],
+  });
+  const v = checkFixtures([f]);
+  assert.equal(v.length, 3);
+  assert.ok(v.every((m) => /sensitive data class/.test(m)));
+  assert.deepEqual(checkFixtures([json("fixtures/ok.json", { synthetic: true, contacts: [{ healthy: true, badgeColor: "blue" }] })]), []);
+  assert.deepEqual(checkFixtures([json("fixtures/ok.json", { synthetic: true, contacts: [{ role: "CTO", organizationId: "org-1" }] })]), []);
+});

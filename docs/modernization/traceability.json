@@ -127,7 +127,7 @@
     {
       "id": "PRD-27",
       "file": "requirements/PRODUCT-REQUIREMENTS.md",
-      "summary": "Optimistic concurrency, atomicity, immutable history; Git success is not effect success."
+      "summary": "Optimistic concurrency, atomicity; Git history never rewritten; persistence contract, 2x load test before production, 24 h RPO; Git success is not effect success."
     },
     {
       "id": "PRD-28",
@@ -187,7 +187,7 @@
     {
       "id": "DSM-07A",
       "file": "requirements/DOMAIN-STATE-MODEL.md",
-      "summary": "CommunicationEligibility: single source of truth; negative overrides positive; restrictions active until explicitly lifted."
+      "summary": "CommunicationEligibility: single source of truth; negative overrides positive; recipient- vs operator-originated restrictions; permission provenance, scope and expiry; opt-out within one business day."
     },
     {
       "id": "DSM-08",
@@ -267,7 +267,7 @@
     {
       "id": "INT-11",
       "file": "requirements/INTEGRATION-REQUIREMENTS.md",
-      "summary": "Eligibility states and capabilities; agents cannot override."
+      "summary": "Eligibility states and capabilities; permission provenance; Unknown basis never authorizes; consent-only lifting of recipient-originated restrictions; agents cannot override."
     },
     {
       "id": "INT-13",
@@ -282,7 +282,7 @@
     {
       "id": "INT-15",
       "file": "requirements/INTEGRATION-REQUIREMENTS.md",
-      "summary": "Agents request transitions rather than call providers."
+      "summary": "Agents request transitions rather than call providers; ChannelPolicy carries the jurisdiction rule set and AI-disclosure rule."
     },
     {
       "id": "INT-16",
@@ -292,12 +292,12 @@
     {
       "id": "DVR-01",
       "file": "requirements/DOMAIN-VERIFICATION.md",
-      "summary": "Twenty required domain test classes."
+      "summary": "Twenty-four required domain test classes, including erasure, lawful-basis, message-compliance and opt-out-by-free-text."
     },
     {
       "id": "DVR-02",
       "file": "requirements/DOMAIN-VERIFICATION.md",
-      "summary": "Provider leakage, mutation bypass, projections as write models."
+      "summary": "Provider leakage, mutation bypass, projections as write models, plaintext personal data in Git."
     },
     {
       "id": "DVR-03",
@@ -498,13 +498,38 @@
       "id": "DSM-23",
       "file": "requirements/DOMAIN-STATE-MODEL.md",
       "summary": "LearningRecord aggregate: one validation dimension, applies via ordinary transitions."
+    },
+    {
+      "id": "PRD-27.1",
+      "file": "requirements/PRODUCT-REQUIREMENTS.md",
+      "summary": "Personal-data placement: crypto-shredding with per-subject keys outside Git, tombstones, no history rewrite, sensitive classes not stored in v1."
+    },
+    {
+      "id": "PRD-27.2",
+      "file": "requirements/PRODUCT-REQUIREMENTS.md",
+      "summary": "Separate private commercial store: no force-push, host-only writes, no credentials for development agents or CI."
+    },
+    {
+      "id": "INT-15.1",
+      "file": "requirements/INTEGRATION-REQUIREMENTS.md",
+      "summary": "Jurisdiction rule set: US and Canada only; Unknown or unsupported jurisdiction gives Deferred [DetermineJurisdiction]."
+    },
+    {
+      "id": "INT-17",
+      "file": "requirements/INTEGRATION-REQUIREMENTS.md",
+      "summary": "Reputation controls; SPF/DKIM/DMARC alignment before any real send; Proton Bridge limits (no Delivered, Message-ID reconciliation)."
+    },
+    {
+      "id": "INT-22",
+      "file": "requirements/INTEGRATION-REQUIREMENTS.md",
+      "summary": "Outbound message compliance: deterministic pre-approval content check, opt-out processing within one business day, human approval, testimonials, AI disclosure."
     }
   ],
   "coverage": {
     "note": "Ratchet (WI-0049, REQ-EVAL-30): verify-gate fails unless listed/linked equal these baselines. Raise them when coverage improves; record a deferral with a reason instead of dropping a trace. Run `node tools/modernization/verify-gate.mjs . --coverage` for the untraced IDs.",
     "baseline": {
-      "listed": 94,
-      "linked": 88
+      "listed": 99,
+      "linked": 93
     },
     "deferred": []
   },
@@ -1272,7 +1297,7 @@
       "aggregate": "CommunicationEligibility",
       "tier": 2,
       "kind": "transition",
-      "statement": "A restriction stays active until lifted by an explicit authorized transition recording actor, rationale and time; agents cannot lift; lifting retains history.",
+      "statement": "A restriction stays active until lifted by an explicit authorized transition recording actor, rationale and time; agents cannot lift; lifting retains history; recipient-originated restrictions also need recorded affirmative consent (DR-ELIG-04).",
       "requirements": [
         "DSM-07A"
       ],
@@ -1646,6 +1671,132 @@
       "tests": [
         "TST-03",
         "TST-07"
+      ]
+    },
+    {
+      "id": "DR-PRIV-01",
+      "aggregate": "*",
+      "tier": 3,
+      "kind": "persistence",
+      "statement": "Personal data enters Git only encrypted with a per-subject key held outside Git in a deletable store; commercial state refers to people by opaque subject ids; erasure destroys the key and appends a tombstone, never rewriting history; health/accessibility notes, complaints and badge photos are not stored in v1.",
+      "requirements": [
+        "PRD-27.1",
+        "DVR-02"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-21"
+      ]
+    },
+    {
+      "id": "DR-PRIV-02",
+      "aggregate": "*",
+      "tier": 4,
+      "kind": "persistence",
+      "statement": "Commercial state lives in a separate private repository: no force-push, host identity is the only writer, development agents and CI hold no credentials; 24 h RPO; 2x-scale rate-limit and contention load test before production.",
+      "requirements": [
+        "PRD-27.2",
+        "PRD-27"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-08",
+        "TST-21"
+      ]
+    },
+    {
+      "id": "DR-ELIG-03",
+      "aggregate": "CommunicationEligibility",
+      "tier": 2,
+      "kind": "invariant",
+      "statement": "A permission authorizes a commercial send only with a known basis, evidence, matching purpose, channel and jurisdiction, and no expiry or invalidation; basis Unknown or missing evidence never authorizes.",
+      "requirements": [
+        "DSM-07A",
+        "INT-11",
+        "INT-22"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-03",
+        "TST-22"
+      ]
+    },
+    {
+      "id": "DR-ELIG-04",
+      "aggregate": "CommunicationEligibility",
+      "tier": 2,
+      "kind": "transition",
+      "statement": "Recipient-originated restrictions (Unsubscribed, ObjectedToProcessing) lift only on new, recorded, affirmative consent; operator-originated restrictions (DoNotContact, DoNotEngage, InvalidAddress) lift by authorized operator transition; default unsubscribe scope is all offerings and channels.",
+      "requirements": [
+        "DSM-07A",
+        "INT-11"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-04",
+        "TST-22"
+      ]
+    },
+    {
+      "id": "DR-JUR-01",
+      "aggregate": "CampaignTarget",
+      "tier": 2,
+      "kind": "cross-aggregate",
+      "statement": "A commercial send to a target whose jurisdiction is Unknown or outside {US, CA} gives Deferred [DetermineJurisdiction].",
+      "requirements": [
+        "INT-15.1",
+        "DSM-22"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-22"
+      ]
+    },
+    {
+      "id": "DR-COMP-01",
+      "aggregate": "OutreachMessage",
+      "tier": 2,
+      "kind": "invariant",
+      "statement": "Before approval, a deterministic check requires truthful sender and subject, postal address, link and reply-keyword opt-out valid for at least 60 days, and a GDPR Art. 14 notice at first contact; a failing message is Rejected naming the missing elements; every outbound message is human-approved.",
+      "requirements": [
+        "INT-22"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-12",
+        "TST-23"
+      ]
+    },
+    {
+      "id": "DR-COMP-02",
+      "aggregate": "CommunicationEligibility",
+      "tier": 2,
+      "kind": "cross-aggregate",
+      "statement": "An opt-out received by any channel becomes an Unsubscribed restriction within one business day, recording receipt and processing time.",
+      "requirements": [
+        "INT-22",
+        "DSM-07A"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-13",
+        "TST-24"
+      ]
+    },
+    {
+      "id": "DR-COMP-03",
+      "aggregate": "ChannelPolicy",
+      "tier": 3,
+      "kind": "policy",
+      "statement": "No real send before SPF/DKIM/DMARC alignment, numeric bounce and complaint thresholds, and legal review; Proton effects never reach Delivered and reconcile by Message-ID.",
+      "requirements": [
+        "INT-17",
+        "INT-22"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-10",
+        "TST-23"
       ]
     }
   ],
@@ -2819,6 +2970,30 @@
       "class": "Scenario tests for every scenario in SCENARIOS-AND-EXPANSION.md",
       "requirement": "DVR-01",
       "status": "missing"
+    },
+    {
+      "id": "TST-21",
+      "class": "Erasure tests (DVR-01 item 21)",
+      "requirement": "DVR-01",
+      "status": "missing"
+    },
+    {
+      "id": "TST-22",
+      "class": "Lawful-basis and jurisdiction tests (DVR-01 item 22)",
+      "requirement": "DVR-01",
+      "status": "missing"
+    },
+    {
+      "id": "TST-23",
+      "class": "Message-compliance tests (DVR-01 item 23)",
+      "requirement": "DVR-01",
+      "status": "missing"
+    },
+    {
+      "id": "TST-24",
+      "class": "Opt-out-by-free-text tests (DVR-01 item 24)",
+      "requirement": "DVR-01",
+      "status": "missing"
     }
   ],
   "verificationChecks": [
@@ -2954,7 +3129,7 @@
     {
       "id": "CHK-DATA-01",
       "kind": "executable",
-      "description": "Synthetic-data policy SDP-02..04 on every tracked fixture: synthetic marker, reserved email/URL domains, fictional phone range (WI-0051, proposed PRD-25 acceptance).",
+      "description": "Synthetic-data policy SDP-02..04 on every tracked fixture: synthetic marker, reserved email/URL domains, fictional phone range (WI-0051, proposed PRD-25 acceptance). Also rejects fixture fields for the sensitive classes PRD-27.1 excludes from v1 (health/accessibility notes, complaints, badge photos).",
       "command": "node --test tools/modernization/data-policy.test.mjs && node tools/modernization/verify-gate.mjs",
       "status": "passing"
     },
@@ -2970,6 +3145,13 @@
       "kind": "executable",
       "description": "F# domain build (warnings as errors, FS0025 incomplete match is an error) and xUnit suite: table conformance for all 9 slice aggregates plus domain guards.",
       "command": "dotnet test Mercatus.slnx -c Release",
+      "status": "passing"
+    },
+    {
+      "id": "CHK-COMP-01",
+      "kind": "executable",
+      "description": "Accepted outbound-compliance and personal-data policy (requirements/outbound-compliance.json) conforms to OWNER-2026-11-30-03 and DF-MERCATUS-DOM-2026-0003/0004/0005, and its restrictions match DSM-07A. Specification conformance only; DVR-01 items 21-24 test the domain once implemented.",
+      "command": "node --test tools/modernization/compliance-policy.test.mjs && node tools/modernization/verify-gate.mjs",
       "status": "passing"
     }
   ],

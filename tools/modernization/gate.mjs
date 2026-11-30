@@ -8,6 +8,7 @@ import { runUiConformance } from "./ui-conformance.mjs";
 import { checkProposal, checkRendered } from "./transitions.mjs";
 import { checkFixtures } from "./data-policy.mjs";
 import { runArchitecture } from "./architecture.mjs";
+import { checkCompliancePolicy } from "./compliance-policy.mjs";
 
 export const GATE_CRITERIA = Object.freeze([
   "domainModelVerified",
@@ -232,6 +233,7 @@ export const runChecks = (doc, facts) => {
         ...(facts.ui ? runUiConformance(facts.ui) : []),
         ...checkFixtures(facts.fixtures ?? []),
         ...runArchitecture(facts.domain ?? []),
+        ...(facts.compliance ? checkCompliancePolicy(facts.compliance.doc, facts.compliance.dsm) : []),
         ...(facts.transitions
           ? [
               ...checkProposal(facts.transitions.doc, facts.transitions.dsmStates),

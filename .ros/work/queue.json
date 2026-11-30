@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0.0",
   "repository": "mercatus",
-  "nextSeq": 55,
+  "nextSeq": 61,
   "items": [
     {
       "id": "WI-0001",
@@ -857,10 +857,10 @@
         "requirements-evaluation,privacy,persistence"
       ],
       "priority": "high",
-      "status": "captured",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-11-14T10:17:31.784Z",
-      "updatedAt": "2026-11-14T10:17:31.784Z",
+      "updatedAt": "2026-11-30T22:26:32Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
@@ -903,10 +903,10 @@
         "requirements-evaluation,compliance,owner-decision"
       ],
       "priority": "high",
-      "status": "captured",
+      "status": "complete",
       "attachments": [],
       "createdAt": "2026-11-14T10:17:32.377Z",
-      "updatedAt": "2026-11-14T10:17:32.377Z",
+      "updatedAt": "2026-11-30T22:26:34Z",
       "createdBy": "unknown",
       "createdByActor": {
         "kind": "agent",
@@ -1258,6 +1258,144 @@
       },
       "source": "manual",
       "sourceReference": null
+    },
+    {
+      "id": "WI-0055",
+      "title": "Implement crypto-shredding: per-subject keys in a free self-hosted deletable key store with backup rotation",
+      "description": "PRD-27.1, DF-MERCATUS-DOM-2026-0004. Opaque subject ids, per-subject encryption, erasure by key destruction plus tombstone event, no Git history rewrite, key-backup retention shorter than the erasure deadline, DOMAIN-VERIFICATION item 21 erasure tests. Synthetic data only; a managed KMS needs an owner spending decision.",
+      "tags": [
+        "compliance"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T22:24:05Z",
+      "updatedAt": "2026-11-30T22:24:05Z",
+      "createdBy": "agent",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "agent",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "WI-0037/WI-0039",
+      "sourceReference": "OWNER-2026-11-30-03"
+    },
+    {
+      "id": "WI-0056",
+      "title": "Provision the separate private commercial-state repository with host-only writes and a 24-hour RPO",
+      "description": "PRD-27.2 and PRD-27, DF-MERCATUS-DOM-2026-0004. Branch protection forbidding force-push, host identity as sole writer, no credentials for development agents or CI, daily independent backup, restore test with restriction and consent history verified. Repository creation and credentials are owner actions.",
+      "tags": [
+        "compliance"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T22:24:05Z",
+      "updatedAt": "2026-11-30T22:24:05Z",
+      "createdBy": "agent",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "agent",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "WI-0037/WI-0039",
+      "sourceReference": "OWNER-2026-11-30-03"
+    },
+    {
+      "id": "WI-0057",
+      "title": "GitHub rate-limit and contention load test at 2x planning scale before production use of the store",
+      "description": "PRD-27, REQ-EVAL-21, DF-MERCATUS-DOM-2026-0004. Write the persistence contract (atomic write unit, ref strategy, API budget per transition, size limits, local index for search and DSR lookup) and pass the load test at 2x planning scale with synthetic data before production.",
+      "tags": [
+        "compliance"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T22:24:06Z",
+      "updatedAt": "2026-11-30T22:24:06Z",
+      "createdBy": "agent",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "agent",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "WI-0037/WI-0039",
+      "sourceReference": "OWNER-2026-11-30-03"
+    },
+    {
+      "id": "WI-0058",
+      "title": "Implement the outbound compliance gate in the F# domain: permission provenance, restriction origin, jurisdiction default-deny, content check, opt-out processing",
+      "description": "DSM-07A, INT-11, INT-15.1, INT-22, DF-MERCATUS-DOM-2026-0003 and -0005. Includes DOMAIN-VERIFICATION items 22 to 24 (lawful-basis, message-compliance, opt-out-by-free-text) as executable domain tests. No real sends.",
+      "tags": [
+        "compliance"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T22:24:06Z",
+      "updatedAt": "2026-11-30T22:24:06Z",
+      "createdBy": "agent",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "agent",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "WI-0037/WI-0039",
+      "sourceReference": "OWNER-2026-11-30-03"
+    },
+    {
+      "id": "WI-0059",
+      "title": "Gate B prerequisites before any real send: SPF/DKIM/DMARC alignment, numeric bounce and complaint thresholds, and legal review",
+      "description": "INT-17 and INT-22, DF-MERCATUS-DOM-2026-0005. Verify sender-domain alignment, set and test numeric stop thresholds in ChannelPolicy, and obtain legal review (the accepted rules are not legal advice). DNS, provider and legal steps are owner actions.",
+      "tags": [
+        "compliance"
+      ],
+      "priority": "high",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T22:24:06Z",
+      "updatedAt": "2026-11-30T22:24:06Z",
+      "createdBy": "agent",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "agent",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "WI-0037/WI-0039",
+      "sourceReference": "OWNER-2026-11-30-03"
+    },
+    {
+      "id": "WI-0060",
+      "title": "Owner decision: agent fail-safe CanSetRestriction (REQ-EVAL-23) and website tracking consent (REQ-EVAL-25)",
+      "description": "WI-0039 listed REQ-EVAL-23 and REQ-EVAL-25, but OWNER-2026-11-30-03 did not state them among the accepted rules, so they were not written into requirements. Decide whether agents and the inbox processor may set recipient-originated restrictions fail-safe with a ReviewRestriction obligation, and the PRD-21 tracking-consent rule.",
+      "tags": [
+        "compliance"
+      ],
+      "priority": "medium",
+      "status": "captured",
+      "attachments": [],
+      "createdAt": "2026-11-30T22:24:07Z",
+      "updatedAt": "2026-11-30T22:24:07Z",
+      "createdBy": "agent",
+      "createdByActor": {
+        "kind": "agent",
+        "id": "agent",
+        "provider": "anthropic",
+        "model": "unknown",
+        "runtime": "claude-code"
+      },
+      "source": "WI-0037/WI-0039",
+      "sourceReference": "OWNER-2026-11-30-03"
     }
   ]
 }

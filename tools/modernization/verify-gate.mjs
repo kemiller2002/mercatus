@@ -9,6 +9,7 @@ import { isUiSource } from "./ui-conformance.mjs";
 import { dsmStatesOf } from "./transitions.mjs";
 import { isFixture } from "./data-policy.mjs";
 import { DOMAIN_DIR } from "./architecture.mjs";
+import { COMPLIANCE_POLICY_PATH } from "./compliance-policy.mjs";
 
 const args = process.argv.slice(2);
 const root = args.find((a) => !a.startsWith("--")) ?? process.cwd();
@@ -53,7 +54,10 @@ const transitions = existsSync(join(root, transitionsPath))
 const fixtures = trackedPaths.filter(isFixture).map((path) => ({ path, text: readText(path) }));
 const domain = trackedPaths.filter((p) => p.startsWith(DOMAIN_DIR)).map((path) => ({ path, text: readText(path) }));
 
-const violations = runChecks(doc, { idsByFile, existingPaths, workItemIds, trackedPaths, ui, transitions, fixtures, domain });
+// Required: the accepted outbound-compliance policy (DF-MERCATUS-DOM-2026-0005). A missing file fails here.
+const compliance = { doc: readJson(COMPLIANCE_POLICY_PATH), dsm: readText("requirements/DOMAIN-STATE-MODEL.md") };
+
+const violations = runChecks(doc, { idsByFile, existingPaths, workItemIds, trackedPaths, ui, transitions, fixtures, domain, compliance });
 
 const summary = (doc.workflows ?? []).map((w) => `${w.id} ${w.status}`).join(", ");
 

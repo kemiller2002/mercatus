@@ -16,6 +16,12 @@ const FICTIONAL_PHONE = /^\+?1?[\s.-]*\(?\d{3}\)?[\s.-]*555[\s.-]*01\d\d$/;
 
 const PHONE_KEY = /^(phone|telephone|tel|mobile|cell|fax)(number)?$/i;
 
+// Sensitive classes that v1 never stores, not even synthetic (PRD-27.1,
+// DF-MERCATUS-DOM-2026-0004): health and accessibility notes, complaints, and
+// badge or business-card photos. A fixture must not model them.
+const SENSITIVE_KEY =
+  /^(health|medical|disability|accessibility|complaint|badge|businesscard)(s|note|notes|needs|data|info|condition|photo|photos|image|images|picture)?$/i;
+
 export const isFixture = (path) => /(^|\/)fixtures?\//.test(path) && /\.(json|jsonl|csv|ya?ml|md|txt)$/.test(path);
 
 const emailsIn = (text) => [...text.matchAll(/[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+)/g)].map((m) => [m[0], m[1]]);
@@ -38,6 +44,22 @@ const jsonLeaves = (value, key = "") =>
     : value !== null && typeof value === "object"
       ? Object.entries(value).flatMap(([k, v]) => jsonLeaves(v, k))
       : [[key, value]];
+
+const jsonKeys = (value) =>
+  Array.isArray(value)
+    ? value.flatMap(jsonKeys)
+    : value !== null && typeof value === "object"
+      ? Object.entries(value).flatMap(([k, v]) => [k, ...jsonKeys(v)])
+      : [];
+
+const sensitiveKeysIn = (path, text) => {
+  if (!/\.json$/.test(path)) return [];
+  try {
+    return [...new Set(jsonKeys(JSON.parse(text)).filter((k) => SENSITIVE_KEY.test(k.replace(/[_-]/g, ""))))];
+  } catch {
+    return [];
+  }
+};
 
 const phonesIn = (path, text) => {
   if (!/\.json$/.test(path)) return [];
@@ -66,4 +88,7 @@ export const checkFixtures = (files) =>
       ...phonesIn(f.path, f.text)
         .filter((p) => !FICTIONAL_PHONE.test(p.trim()))
         .map((p) => `${f.path}: phone '${p}' is not in the fictional 555-0100..0199 range`),
+      ...sensitiveKeysIn(f.path, f.text).map(
+        (k) => `${f.path}: field '${k}' holds a sensitive data class that v1 does not store (PRD-27.1)`,
+      ),
     ]);
