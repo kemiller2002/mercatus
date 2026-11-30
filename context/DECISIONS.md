@@ -13,6 +13,7 @@ a navigation view; the records are authoritative.
 | 2026-11-30 | Amends DOM-0001 Decision 4: recipient-originated restrictions lift only on recorded consent; unsubscribe covers all offerings and channels. | accepted | DF-MERCATUS-DOM-2026-0003 |
 | 2026-11-30 | Personal-data placement: crypto-shredding, separate host-only commercial store, no sensitive classes in v1, 24 h RPO, 2x load test. | accepted | DF-MERCATUS-DOM-2026-0004 |
 | 2026-11-30 | Outbound compliance: permission provenance, content check, opt-out SLA, US/Canada only, SPF/DKIM/DMARC, endorsements, AI disclosure. | accepted | DF-MERCATUS-DOM-2026-0005 |
+| 2026-11-30 | Agents set recipient restrictions fail-safe with review; website tracking needs prior opt-in; initial bounce and complaint stop thresholds. | accepted | DF-MERCATUS-DOM-2026-0006 |
 
 Superseded: the 2026-10-06 provisional note "use ROS 3.6.0 as a measured
 greenfield pilot" was never promoted to a record; Mercatus is now governed by

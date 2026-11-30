@@ -62,4 +62,4 @@
 | WI-0057 | GitHub rate-limit and contention load test at 2x planning scale before production use of the store | captured | compliance | high |
 | WI-0058 | Implement the outbound compliance gate in the F# domain: permission provenance, restriction origin, jurisdiction default-deny, content check, opt-out processing | captured | compliance | high |
 | WI-0059 | Gate B prerequisites before any real send: SPF/DKIM/DMARC alignment, numeric bounce and complaint thresholds, and legal review | captured | compliance | high |
-| WI-0060 | Owner decision: agent fail-safe CanSetRestriction (REQ-EVAL-23) and website tracking consent (REQ-EVAL-25) | captured | compliance | medium |
+| WI-0060 | Owner decision: agent fail-safe CanSetRestriction (REQ-EVAL-23) and website tracking consent (REQ-EVAL-25) | ready | compliance | medium |

@@ -523,13 +523,18 @@
       "id": "INT-22",
       "file": "requirements/INTEGRATION-REQUIREMENTS.md",
       "summary": "Outbound message compliance: deterministic pre-approval content check, opt-out processing within one business day, human approval, testimonials, AI disclosure."
+    },
+    {
+      "id": "PRD-21",
+      "file": "requirements/PRODUCT-REQUIREMENTS.md",
+      "summary": "Website and attribution; prior opt-in for non-essential tracking, reversible identity stitching with a recorded basis, aggregated analytics, attribution labelled as a model."
     }
   ],
   "coverage": {
     "note": "Ratchet (WI-0049, REQ-EVAL-30): verify-gate fails unless listed/linked equal these baselines. Raise them when coverage improves; record a deferral with a reason instead of dropping a trace. Run `node tools/modernization/verify-gate.mjs . --coverage` for the untraced IDs.",
     "baseline": {
-      "listed": 99,
-      "linked": 93
+      "listed": 100,
+      "linked": 94
     },
     "deferred": []
   },
@@ -1796,6 +1801,49 @@
       "status": "specified-unimplemented",
       "tests": [
         "TST-10",
+        "TST-23"
+      ]
+    },
+    {
+      "id": "DR-ELIG-05",
+      "aggregate": "CommunicationEligibility",
+      "tier": 2,
+      "kind": "transition",
+      "statement": "Agents and the inbox processor may set only recipient-originated restrictions, fail-safe, and must open a ReviewRestriction obligation; a misclassification is reversed only by an operator correction citing the source message, never by lifting.",
+      "requirements": [
+        "DSM-07A",
+        "DSM-20"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-18",
+        "TST-24"
+      ]
+    },
+    {
+      "id": "DR-TRK-01",
+      "aggregate": "*",
+      "tier": 3,
+      "kind": "policy",
+      "statement": "Non-essential website tracking needs prior opt-in consent (off when jurisdiction is unknown); identity stitching needs a recorded basis and is reversible; anonymous analytics are aggregated; attribution is labelled as a model.",
+      "requirements": [
+        "PRD-21"
+      ],
+      "status": "specified-unimplemented",
+      "tests": []
+    },
+    {
+      "id": "DR-COMP-04",
+      "aggregate": "ChannelPolicy",
+      "tier": 3,
+      "kind": "policy",
+      "statement": "Stop thresholds: one spam complaint pauses its campaign; 0.1% spam rate or a second complaint in 30 days pauses all sending; 2% hard bounces over the last 100 campaign sends (min 2) pauses the campaign; 5% over the last 100 sends or 5 in 7 days pauses all sending; resuming is a human transition.",
+      "requirements": [
+        "INT-17"
+      ],
+      "status": "specified-unimplemented",
+      "tests": [
+        "TST-19",
         "TST-23"
       ]
     }
